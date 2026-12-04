@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pradeep Balasubramani</title>
+<meta name="description" content="Pradeep Balasubramani, delivery and program leader for enterprise data platforms, 19+ years across India and Belgium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site, confident and calm
+   IDEA a metro map of a career; each employer is a coloured line, each move a station
+   PICTURE a 3D metro line the train rides as you scroll; blocks at stations show teams led
+   COLOUR white ground, line colours red, amber, blue, ink, green; night #0e1116
+   TYPE Figtree 800 for names and figures, Figtree for text
+   LAYOUT scene fills the screen, cards ride in a left column; phone: scene on top, cards below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f3);--mute:light-dark(#4a4f59,#a9afba);--card:light-dark(rgba(255,255,255,.95),rgba(19,22,29,.95));--edge:light-dark(#dfe2e7,#2b303b);--red:#e6261f;--amber:#ffb400;--blue:light-dark(#0a5cff,#4d8bff);--line:light-dark(#111318,#eef0f3);--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
+header b{font-weight:800;letter-spacing:-.01em}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+main{position:relative;z-index:1}
+section{padding:96px max(5vw,16px) 48px}
+.hero{min-height:100svh;display:grid;align-content:center;gap:20px;max-width:640px}
+.hero h1{font-weight:800;font-size:clamp(44px,7vw,80px);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-weight:500;margin:0;max-width:30ch}
+.gap{display:none}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:clamp(20px,2.4vw,30px);max-width:520px}
+.card p{margin:0 0 12px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0 4px}
+.figs b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,nav a:focus-visible,.rail button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px;margin:0}
+.stop{min-height:100svh;display:flex;align-items:center}
+.tag{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;font-weight:500;margin-bottom:10px}
+.ring{width:22px;height:22px;flex:none;border-radius:50%;border:5px solid var(--c);background:var(--bg)}
+.card h2{font-size:clamp(28px,3vw,36px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 6px;text-wrap:balance}
+.role{font-weight:700;margin:0 0 14px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:6px 0}
+.legend{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px}
+.legend i{width:14px;height:14px;border-radius:3px;background:var(--c);flex:none}
+.end{display:block;padding-top:120px}
+.end .card{max-width:1080px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:22px}
+.grid h3{font-size:17px;font-weight:800;margin:0 0 8px}
+.grid ul{padding-left:18px}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
+.contact span{display:block;color:var(--mute);font-size:14px}
+.contact a{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+footer{position:relative;z-index:1;padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+.rail{position:fixed;right:max(2vw,16px);top:50%;transform:translateY(-50%);z-index:4;display:none;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--edge);border-radius:12px;padding:8px 6px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
+.rail button i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c);background:var(--bg)}
+.rail button.on{color:var(--ink);font-weight:800}
+.rail button.on i{background:var(--c)}
+@media(min-width:1100px){.rail{display:flex}}
+@media(max-width:900px){.card{max-width:440px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+section{padding-top:80px}
+.hero{min-height:auto;align-content:start;gap:16px}
+.gap{display:block;height:40svh}
+header b{display:none}
+.no3d .gap{display:none}
+.stop{align-items:flex-end;min-height:110svh;padding-bottom:6svh}
+.card{max-width:none}
+.grid,.contact{grid-template-columns:minmax(0,1fr)}
+header{padding-block:8px}
+nav a{padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <b>Pradeep Balasubramani</b>
+  <nav aria-label="Sections"><a href="#journey">Journey</a><a href="#next">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+  <section class="hero" data-q id="top">
+    <h1>Pradeep Balasubramani</h1>
+    <p class="lead">Delivery and program leader for enterprise data platforms, with 19+ years across India and Belgium.</p>
+    <div class="gap"></div>
+    <div class="card">
+      <p>Most recently I owned delivery governance at Moody's Analytics for Orbis, across up to 20+ squads, leading an Agile transformation and a Release Train launch after a major reorganisation. Before that I led a business-critical postal data platform at BPOST, including its AWS migration. Strong in stakeholder management, distributed teams across Europe and India, and technically grounded delivery.</p>
+      <div class="figs">
+        <div><b>19+</b><span>years in delivery and data systems</span></div>
+        <div><b>600M+</b><span>entities on the Orbis platform</span></div>
+        <div><b>20+</b><span>squads under delivery governance</span></div>
+        <div><b>14</b><span>direct reports at BPOST</span></div>
+      </div>
+      <div class="btns">
+        <a class="btn main" href="https://www.linkedin.com/in/jbpradeep">Connect on LinkedIn</a>
+        <a class="btn" href="#contact">Contact details</a>
+      </div>
+    </div>
+    <p class="hint">Based in Chennai and available immediately. Scroll to ride the line from 2007 to today.</p>
+  </section>
+
+  <div id="journey">
+  <section class="stop" data-q>
+    <article class="card" style="--c:var(--red)">
+      <div class="tag"><span class="ring"></span>Jan 2007 to Nov 2010, Pune and Chennai</div>
+      <h2>Mphasis, an HP company</h2>
+      <p class="role">Junior Java/DB Developer, then Production Support Engineer</p>
+      <ul>
+        <li>Production support and batch processing for State Farm enterprise systems.</li>
+        <li>Built foundations in SQL, scripting and enterprise application support.</li>
+        <li>First exposure to large team environments and formal delivery processes.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="stop" data-q>
+    <article class="card" style="--c:var(--amber)">
+      <div class="tag"><span class="ring"></span>Nov 2010 to Jun 2017, Chennai</div>
+      <h2>Infosys, for Ricoh Europe and US</h2>
+      <p class="role">Oracle Apps Developer and Data Migration Consultant, then Team Lead</p>
+      <ul>
+        <li>Led data migration and ETL in Oracle PL/SQL for a multi-region Oracle EBS rollout across the Netherlands, Spain and the UK.</li>
+        <li>Built automated data reconciliation and Oracle APEX reporting to protect data quality.</li>
+        <li>Support lead for the Ricoh US webstore on Oracle iStore.</li>
+      </ul>
+      <div class="legend"><i></i>Blocks at this station: a team of 4 to 5</div>
+    </article>
+  </section>
+
+  <section class="stop" data-q>
+    <article class="card" style="--c:var(--blue)">
+      <div class="tag"><span class="ring"></span>Jul 2017 to Jun 2022, Brussels</div>
+      <h2>Infosys, for BPOST</h2>
+      <p class="role">Scrum Master, Senior DB Engineer and Cloud Migration Lead</p>
+      <ul>
+        <li>Led ROMA, the data and logistics platform behind nationwide mail and parcel collection and delivery in Belgium: address master data, geolocation and route optimisation across 12+ connected systems.</li>
+        <li>Managed 14 direct reports, onsite in Belgium and offshore in India.</li>
+        <li>Key role in the AWS migration (DMS, Lambda, S3, CloudWatch), with major performance gains.</li>
+      </ul>
+      <div class="legend"><i></i>Blocks at this station: 14 direct reports</div>
+    </article>
+  </section>
+
+  <section class="stop" data-q>
+    <article class="card" style="--c:var(--line)">
+      <div class="tag"><span class="ring"></span>Aug 2022 to Apr 2023, Brussels</div>
+      <h2>Proximus, via ARHS Digital</h2>
+      <p class="role">Team Lead and Delivery Consultant</p>
+      <ul>
+        <li>Team lead and delivery consultant for legacy enterprise teams in a mature, established environment.</li>
+        <li>Facilitated Agile ceremonies and team coordination.</li>
+        <li>Worked across functions to improve delivery visibility and alignment.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="stop" data-q>
+    <article class="card" style="--c:var(--green)">
+      <div class="tag"><span class="ring"></span>Apr 2023 to Aug 2026, Brussels</div>
+      <h2>Moody's Analytics</h2>
+      <p class="role">Associate Director, Delivery Management</p>
+      <ul>
+        <li>Owned delivery governance for Orbis, one of the world's largest private company data platforms (600M+ entities), across up to 20+ squads and about 100 engineers, QA and product people.</li>
+        <li>Led the Agile transformation of the Data Solutions unit after a reorganisation, and launched a Release Train from the ground up.</li>
+        <li>Delivered the Moody's domain transition, security vulnerability remediation and legacy product decommissioning end to end.</li>
+        <li>Mentored delivery and project managers through restructuring.</li>
+      </ul>
+      <div class="legend"><i></i>Blocks at this station: 20 squads</div>
+    </article>
+  </section>
+  </div>
+
+  <section class="stop end" data-q id="next">
+    <div class="card">
+      <div class="tag"><span class="ring" style="--c:var(--mute)"></span>Now, Chennai</div>
+      <h2>Next stop</h2>
+      <p>Open to delivery manager, program manager and Agile delivery leadership roles. Based in Chennai, available immediately, and open to hybrid roles in Bengaluru.</p>
+      <div class="grid">
+        <div>
+          <h3>Skills</h3>
+          <ul>
+            <li>Delivery and program management</li>
+            <li>Agile and Scrum at scale, PI planning, Release Trains</li>
+            <li>Data systems: ETL, Oracle, PostgreSQL</li>
+            <li>AWS: DMS, Lambda, S3, CloudWatch</li>
+            <li>Stakeholder and cross-team coordination</li>
+            <li>Incident and release management</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Certifications</h3>
+          <ul>
+            <li>Professional Scrum Master I and II, Scrum.org</li>
+            <li>Professional Certificate in Agentic AI and Applications, IITM Pravartak (IIT Madras), 2026</li>
+            <li>AI-Driven Project Management, LinkedIn Learning, 2025</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education and talks</h3>
+          <ul>
+            <li>B.Tech, Information Technology, Anna University, 2002 to 2006</li>
+            <li>Expert lecture on Agile delivery and AI-augmented program management, faculty development program, VIT Vellore, May 2024</li>
+            <li>Guest lecture on Agile fundamentals, Murugappa Polytechnic College</li>
+          </ul>
+        </div>
+      </div>
+      <div class="contact" id="contact">
+        <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/jbpradeep">linkedin.com/in/jbpradeep</a></div>
+        <div><span>Email</span><a href="mailto:jbpradeep@gmail.com">jbpradeep@gmail.com</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Pradeep Balasubramani. Built with three.js.</footer>
+
+<nav class="rail" aria-label="Career stations">
+  <button type="button" style="--c:var(--mute)"><i></i>Start</button>
+  <button type="button" style="--c:var(--red)"><i></i>2007 Mphasis</button>
+  <button type="button" style="--c:var(--amber)"><i></i>2010 Ricoh</button>
+  <button type="button" style="--c:var(--blue)"><i></i>2017 BPOST</button>
+  <button type="button" style="--c:var(--line)"><i></i>2022 Proximus</button>
+  <button type="button" style="--c:var(--green)"><i></i>2023 Moody's</button>
+  <button type="button" style="--c:var(--mute)"><i></i>Now</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const secs=[...document.querySelectorAll('[data-q]')];
+const railBtns=[...document.querySelectorAll('.rail button')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+railBtns.forEach((b,i)=>b.addEventListener('click',()=>secs[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:i?'center':'start'})));
+
+// Scroll position as a continuous station index: 0 = overview, k = section k centred.
+function readQ(){
+  const a=innerHeight*0.5;let v=0;
+  secs.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<=a)v=i+Math.min(1,(a-r.top)/r.height)});
+  v-=0.5;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)v=secs.length-1;
+  return Math.max(0,Math.min(secs.length-1,v));
+}
+let lastOn=-1;
+function markRail(q){const on=Math.round(q);if(on!==lastOn){lastOn=on;railBtns.forEach((b,i)=>b.classList.toggle('on',i===on))}}
+markRail(readQ());
+addEventListener('scroll',()=>markRail(readQ()),{passive:true});
+
+const T=window.THREE;
+const canvas=document.getElementById('scene');
+let renderer=null;
+try{if(T)renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){renderer=null}
+if(!renderer){document.body.classList.add('no3d');canvas.remove()}
+else{
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,0);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.outputEncoding=T.sRGBEncoding;
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(38,1,0.5,400);
+const V=(x,z)=>new T.Vector3(x,0,z);
+
+// Route: waypoints with 45-degree bends; stations flagged.
+const way=[[-24,14],[-24,8,1],[-24,0],[-18,-6],[-10,-6,1],[-4,-6],[2,0],[2,6,1],[2,10],[6,14],[12,14,1],[18,14],[24,8],[24,0,1],[24,-6],[30,-12],[36,-12,1],[44,-12],[50,-18]];
+const pts=way.map(w=>V(w[0],w[1]));
+const stationIdx=way.map((w,i)=>w[2]?i:-1).filter(i=>i>=0);
+// Dense polyline with rounded corners.
+const dense=[];const wayToDense={};
+pts.forEach((b,i)=>{
+  if(i===0||i===pts.length-1){wayToDense[i]=dense.length;dense.push(b.clone());return}
+  const a=pts[i-1],c=pts[i+1];
+  const d1=b.clone().sub(a),d2=c.clone().sub(b);
+  const rr=Math.min(3,d1.length()/2,d2.length()/2);
+  const p1=b.clone().sub(d1.normalize().multiplyScalar(rr)),p2=b.clone().add(d2.normalize().multiplyScalar(rr));
+  for(let k=0;k<=8;k++){const t=k/8,u=1-t;
+    const p=p1.clone().multiplyScalar(u*u).add(b.clone().multiplyScalar(2*u*t)).add(p2.clone().multiplyScalar(t*t));
+    if(k===4)wayToDense[i]=dense.length;dense.push(p)}
+});
+// Resample to even spacing with arc length.
+const P=[],S=[];const marks=[];
+for(let i=0;i<dense.length-1;i++){
+  const a=dense[i],b=dense[i+1],L=a.distanceTo(b),n=Math.max(1,Math.ceil(L/0.25));
+  Object.keys(wayToDense).forEach(w=>{if(wayToDense[w]===i)marks[w]=P.length});
+  for(let k=0;k<n;k++){const p=a.clone().lerp(b,k/n);S.push(P.length?S[S.length-1]+P[P.length-1].distanceTo(p):0);P.push(p)}
+}
+P.push(dense[dense.length-1].clone());S.push(S[S.length-1]+P[P.length-2].distanceTo(P[P.length-1]));
+const stIdx=stationIdx.map(w=>marks[w]);
+const stS=stIdx.map(i=>S[i]);
+function at(s){s=Math.max(0,Math.min(S[S.length-1],s));let lo=0,hi=S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(S[m]<=s)lo=m;else hi=m}const f=(s-S[lo])/((S[hi]-S[lo])||1);return P[lo].clone().lerp(P[hi],f)}
+
+// Materials, recoloured by theme.
+const css=getComputedStyle(document.documentElement);
+const lineCols=['#e6261f','#ffb400','#0a5cff','#111318','#00a05a'];
+const M=c=>new T.MeshStandardMaterial({color:c,roughness:.55,metalness:.05});
+const lineMats=lineCols.map(M);
+const futureMat=M('#9aa0aa');
+const inkMat=M('#111318');
+const discMat=M('#ffffff');
+const bodyMat=M('#1a1d24');
+const glassMat=M('#cfe3ff');
+const cityMat=new T.MeshStandardMaterial({color:'#eceef1',roughness:.9});
+const Y=0.35,R=0.34;
+
+function tube(arr,mat){
+  const curve=new T.CatmullRomCurve3(arr.map(p=>new T.Vector3(p.x,Y,p.z)));
+  const m=new T.Mesh(new T.TubeGeometry(curve,Math.max(8,arr.length*2),R,10,false),mat);
+  m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+// Lead-in stub plus one coloured line per era, between stations.
+tube(P.slice(0,stIdx[0]+1),lineMats[0]);
+for(let k=0;k<5;k++)tube(P.slice(stIdx[k],stIdx[k+1]+1),lineMats[k]);
+// Future: dashed line beyond the last station.
+for(let i=stIdx[5]+2;i<P.length-5;i+=10)tube(P.slice(i,i+6),futureMat);
+
+// Stations: white disc with an ink ring; team blocks beside them.
+const teams=[0,5,14,0,20,0];
+const blockGroups=[];
+const blockGeo=new T.BoxGeometry(0.62,1,0.62);blockGeo.translate(0,0.5,0);
+stIdx.forEach((pi,k)=>{
+  const p=P[pi];
+  const disc=new T.Mesh(new T.CylinderGeometry(1.15,1.15,0.9,48),discMat);
+  disc.position.set(p.x,0.45,p.z);disc.castShadow=disc.receiveShadow=true;scene.add(disc);
+  const ring=new T.Mesh(new T.TorusGeometry(1.15,0.24,14,56),k===5?futureMat:inkMat);
+  ring.rotation.x=Math.PI/2;ring.position.set(p.x,0.9,p.z);ring.castShadow=true;scene.add(ring);
+  const g=new T.Group();blockGroups.push(g);scene.add(g);
+  const n=teams[k];if(!n)return;
+  const tA=P[Math.max(0,pi-2)],tB=P[Math.min(P.length-1,pi+2)];
+  const tan=tB.clone().sub(tA).normalize(),nor=new T.Vector3(-tan.z,0,tan.x);
+  const cols=5;
+  for(let j=0;j<n;j++){
+    const r=Math.floor(j/cols),c=j%cols;
+    const b=new T.Mesh(blockGeo,lineMats[k]);
+    const off=nor.clone().multiplyScalar(2.4+r*0.85).add(tan.clone().multiplyScalar((c-(cols-1)/2)*0.85));
+    b.position.set(p.x+off.x,0,p.z+off.z);b.scale.y=0.6;b.castShadow=b.receiveShadow=true;g.add(b)}
+});
+
+// Train: three cars riding the line.
+const cars=[];
+const carGeo=new T.BoxGeometry(1.05,0.9,1.7);carGeo.translate(0,0.45,0);
+const winGeo=new T.BoxGeometry(1.1,0.28,1.4);winGeo.translate(0,0.62,0);
+for(let i=0;i<3;i++){const g=new T.Group();
+  const body=new T.Mesh(carGeo,bodyMat);body.castShadow=true;g.add(body);
+  const win=new T.Mesh(winGeo,glassMat);g.add(win);
+  const stripe=new T.Mesh(new T.BoxGeometry(1.1,0.14,1.72),lineMats[0]);stripe.position.y=0.22;g.add(stripe);
+  g.userData.stripe=stripe;scene.add(g);cars.push(g)}
+
+// City blocks for texture, kept clear of the line.
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const city=new T.InstancedMesh(new T.BoxGeometry(1,1,1),cityMat,320);
+const dm=new T.Object3D();let ci=0;
+for(let tries=0;tries<4000&&ci<320;tries++){
+  const x=-44+rnd()*108,z=-36+rnd()*66;
+  let ok=true;for(let i=0;i<P.length;i+=3){const p=P[i];if((p.x-x)**2+(p.z-z)**2<26){ok=false;break}}
+  if(!ok)continue;
+  const w=0.8+rnd()*1.8,d=0.8+rnd()*1.8,h=0.25+rnd()*(rnd()<.12?1.8:0.8);
+  dm.position.set(x,h/2,z);dm.scale.set(w,h,d);dm.updateMatrix();city.setMatrixAt(ci++,dm.matrix)}
+city.count=ci;city.castShadow=city.receiveShadow=true;scene.add(city);
+
+const ground=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.13}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+const hemi=new T.HemisphereLight(0xffffff,0xb9bec8,0.85);scene.add(hemi);
+const sun=new T.DirectionalLight(0xffffff,0.85);
+sun.position.set(-20,45,25);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:45,bottom:-45,near:1,far:150});
+sun.target.position.set(10,0,0);scene.add(sun,sun.target);
+
+function applyTheme(){
+  const m=(getComputedStyle(document.body).backgroundColor.match(/\d+/g)||[255,255,255]).map(Number);
+  const dark=m[0]+m[1]+m[2]<300;
+  lineMats[3].color.set(dark?'#e6e8ec':'#111318');
+  lineMats[2].color.set(dark?'#4d8bff':'#0a5cff');
+  inkMat.color.set(dark?'#e6e8ec':'#111318');
+  discMat.color.set(dark?'#262b35':'#ffffff');
+  cityMat.color.set(dark?'#1a1e26':'#eceef1');
+  bodyMat.color.set(dark?'#d4d8df':'#1a1d24');
+  futureMat.color.set(dark?'#5b616d':'#a3a8b1');
+  hemi.groundColor.set(dark?'#0e1116':'#b9bec8');
+  hemi.intensity=dark?0.55:0.85;sun.intensity=dark?0.7:0.85;
+  ground.material.opacity=dark?0.35:0.13;
+}
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+
+let W=0,H=0;
+function resize(){
+  W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;
+  if(W>=1100)cam.setViewOffset(W,H,-W*0.2,0,W,H);
+  else if(W>600)cam.setViewOffset(W,H,-W*0.24,0,W,H);
+  else cam.setViewOffset(W,H,0,H*0.2,W,H);
+  cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
+
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1},{passive:true});
+
+const sm=t=>t*t*(3-2*t);
+let qs=readQ();
+const camPos=new T.Vector3(),look=new T.Vector3();
+const center=new T.Vector3(12,0,-1);
+function frame(){
+  const q=readQ();qs+=reduce?q-qs:(q-qs)*0.08;
+  markRail(qs);
+  // Train position: hold near stations, glide between them.
+  const st=Math.max(0,Math.min(5,qs-1));const k=Math.min(4,Math.floor(st)),f=st-k;
+  const ff=sm(Math.max(0,Math.min(1,(f-0.2)/0.6)));
+  const s=stS[k]+(stS[k+1]-stS[k])*ff;
+  const era=Math.min(4,f>0.5?k+(ff>0.5?1:0):k);
+  cars.forEach((c,i)=>{const cs=s-i*1.9;const p=at(cs),a=at(cs-0.3),b=at(cs+0.3);
+    c.position.set(p.x,Y+0.05,p.z);c.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+    c.userData.stripe.material=lineMats[Math.min(4,era)]});
+  // Grow the blocks at the active station.
+  const active=Math.round(st);
+  blockGroups.forEach((g,i)=>g.children.forEach((b,j)=>{const tgt=(i===active&&qs>0.6)?1.4+((j*37)%5)*0.25:0.6;b.scale.y+=(tgt-b.scale.y)*(reduce?1:0.1)}));
+  // Camera: overview at the top, then follow the train.
+  const tp=at(s);
+  const ov=Math.max(0,Math.min(1,1-qs));const ovE=sm(ov);
+  const far=Math.max(1,0.75/cam.aspect),near=Math.max(1,0.9/cam.aspect);
+  if(W<=600){cam.setViewOffset(W,H,0,H*(0.2-0.32*ovE),W,H);cam.updateProjectionMatrix()}
+  const oPos=center.clone().add(new T.Vector3(-4,76*far,68*far));
+  const swing=st*0.35;
+  const fPos=tp.clone().add(new T.Vector3((Math.sin(swing)*4-8)*near,14*near,(Math.cos(swing)*4+13)*near));
+  camPos.copy(fPos).lerp(oPos,ovE);
+  camPos.x+=mx*1.4;camPos.y-=my*0.8;
+  look.copy(tp).lerp(center,ovE);
+  cam.position.copy(camPos);cam.lookAt(look);
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
