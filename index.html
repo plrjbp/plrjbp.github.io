@@ -28,57 +28,75 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a personal story, calm and professional, no drama
-   IDEA a metro line of a career; each chapter is a station where something happens
-   PICTURE a 3D line the train rides on scroll; each station acts out its chapter's moment
+   IDEA a metro map of a career you can take in on one screen, like a real network map
+   PICTURE the 3D line fills the first screen; the train rides it and each station acts out its chapter
    COLOUR white ground, line colours red, amber, blue, ink, green; night #0e1116
    TYPE Figtree 800 for names and titles, Figtree for text
-   LAYOUT scene fills the screen, chapter cards ride in a left column; phone: scene first, card below */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f3);--mute:light-dark(#4a4f59,#a9afba);--card:light-dark(rgba(255,255,255,.95),rgba(19,22,29,.95));--edge:light-dark(#dfe2e7,#2b303b);--red:#e6261f;--amber:#ffb400;--blue:light-dark(#0a5cff,#4d8bff);--line:light-dark(#111318,#eef0f3);--green:#00a05a}
+   LAYOUT laptop: story panel left, map right; phone: name on top, map in the middle, story sheet at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f3);--mute:light-dark(#4a4f59,#a9afba);--card:light-dark(rgba(255,255,255,.96),rgba(19,22,29,.96));--edge:light-dark(#dfe2e7,#2b303b);--red:#e6261f;--amber:#ffb400;--blue:light-dark(#0a5cff,#4d8bff);--line:light-dark(#111318,#eef0f3);--green:#00a05a}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-#scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--edge)}
 header b{font-weight:800;letter-spacing:-.01em}
-nav{display:flex;flex-wrap:wrap;gap:4px}
+nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
 nav a:hover,nav a:focus-visible{background:color-mix(in srgb,var(--ink) 8%,transparent)}
-nav{align-items:center}
 nav a.pill{background:var(--ink);color:var(--bg);font-weight:700;border-radius:999px;padding:9px 16px;margin-left:6px;white-space:nowrap}
 nav a.pill:hover,nav a.pill:focus-visible{background:#007a45;color:#fff}
-main{position:relative;z-index:1}
-section{padding:96px max(5vw,16px) 48px}
-.hero{min-height:100svh;display:grid;align-content:center;gap:20px;max-width:640px}
-.hero h1{font-weight:800;font-size:clamp(44px,7vw,80px);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
-.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.35;font-weight:500;margin:0;max-width:32ch}
-.gap{display:none}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:clamp(20px,2.4vw,30px);max-width:540px}
-.card p{margin:0 0 12px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:18px 0 4px}
-.figs b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.figs span{color:var(--mute);font-size:14px;line-height:1.3;display:block;margin-top:4px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible,nav a:focus-visible,.rail button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.hint{color:var(--mute);font-size:14px;margin:0}
-.stop{min-height:115svh;display:flex;align-items:center}
-.tag{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;font-weight:500;margin-bottom:10px}
-.ring{width:22px;height:22px;flex:none;border-radius:50%;border:5px solid var(--c);background:var(--bg)}
-.card h2{font-size:clamp(28px,3vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 6px;text-wrap:balance}
-.role{font-weight:700;margin:0 0 14px;color:var(--mute)}
-.carry{margin:16px 0 0;padding:12px 16px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,var(--card))}
+.stage{position:relative;height:100svh;min-height:640px;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels button{all:unset;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;text-align:center;font-size:13px;line-height:1.2;font-weight:500;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:5px 8px;white-space:nowrap;transition:opacity .25s}
+.labels button b{display:block;font-weight:800;font-size:14px}
+.labels button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.panel{position:absolute;top:80px;bottom:20px;left:max(5vw,16px);width:min(430px,44vw);display:flex;flex-direction:column;gap:16px;pointer-events:none;z-index:2}
+.panel>*{pointer-events:auto}
+.id h1{font-weight:800;font-size:clamp(30px,2.6vw,36px);line-height:1.05;letter-spacing:-.03em;margin:0 0 6px;text-wrap:balance}
+.lead{font-size:16px;line-height:1.4;font-weight:500;margin:0;max-width:40ch}
+.sheet{display:flex;flex-direction:column;min-height:0;background:var(--card);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.card{overflow:auto;min-height:0;padding:22px 24px 16px;overscroll-behavior:contain}
+.ch{animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tag{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;font-weight:500;margin-bottom:8px}
+.ring{width:20px;height:20px;flex:none;border-radius:50%;border:5px solid var(--c);background:var(--bg)}
+.ch h2{font-size:clamp(24px,2.4vw,30px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:0 0 8px;text-wrap:balance}
+.ch p{margin:0 0 10px}
+.short{font-size:17px;line-height:1.5}
+.carry{margin:12px 0 4px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,var(--card))}
 .carry b{display:block;font-size:14px;margin-bottom:2px}
-.legend{display:flex;align-items:flex-start;gap:10px;margin-top:14px;color:var(--mute);font-size:14px;line-height:1.45}
-.legend i{width:14px;height:14px;margin-top:2px;border-radius:3px;background:var(--c);flex:none}
-.small{max-width:440px}
-.small h2{font-size:clamp(22px,2.2vw,26px)}
-.end{display:block;padding-top:120px}
-.end .card{max-width:1080px}
-.end h2{margin-bottom:4px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;margin-left:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg) translate(-2px,-1px)}
+summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.role{font-weight:700;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;margin:14px 0 12px}
+.figs b{display:block;font-size:clamp(26px,2.8vw,34px);font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.figs span{color:var(--mute);font-size:14px;line-height:1.3;display:block;margin-top:4px}
+.totop{margin-top:20px}
+.ctrl{border-top:1px solid var(--edge);padding:10px 16px 14px}
+.steps{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;left:7%;right:7%;top:15px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mute) 0 8%,var(--red) 8% 28%,var(--amber) 28% 46%,var(--blue) 46% 64%,var(--line) 64% 76%,var(--green) 76% 92%,var(--mute) 92%);opacity:.55}
+.steps button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-height:46px;font-size:13px;color:var(--mute);font-weight:500;position:relative}
+.steps i{width:14px;height:14px;margin-top:8px;border-radius:50%;border:3px solid var(--c);background:var(--bg)}
+.steps button.on{color:var(--ink);font-weight:800}
+.steps button.on i{background:var(--c);transform:scale(1.25)}
+.steps button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:700;border:2px solid var(--ink);color:var(--ink);text-decoration:none;white-space:nowrap}
+.btn.main{background:var(--ink);color:var(--bg);flex:1}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn svg{width:14px;height:14px;fill:currentColor}
+.more{position:absolute;right:max(5vw,16px);bottom:20px;z-index:2;color:var(--mute);font-size:14px;font-weight:500;text-decoration:none;background:var(--card);border:1px solid var(--edge);border-radius:999px;padding:10px 14px}
+.more:hover{color:var(--ink)}
+.end{padding:72px max(5vw,16px) 40px}
+.end .box{max-width:1080px;background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:clamp(20px,2.4vw,30px)}
+.end h2{font-size:clamp(28px,3vw,36px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 4px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:18px}
 .grid h3{font-size:17px;font-weight:800;margin:0 0 8px}
 .grid ul{padding-left:18px;margin:0}
@@ -86,217 +104,272 @@ section{padding:96px max(5vw,16px) 48px}
 .contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
 .contact span{display:block;color:var(--mute);font-size:14px}
 .contact a{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
-footer{position:relative;z-index:1;padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
-.rail{position:fixed;right:max(2vw,16px);top:50%;transform:translateY(-50%);z-index:4;display:none;flex-direction:column;gap:2px;background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid var(--edge);border-radius:12px;padding:8px 6px}
-.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap}
-.rail button i{width:12px;height:12px;border-radius:50%;border:3px solid var(--c);background:var(--bg)}
-.rail button.on{color:var(--ink);font-weight:800}
-.rail button.on i{background:var(--c)}
-@media(min-width:1100px){.rail{display:flex}}
-@media(max-width:900px){.card{max-width:460px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{padding:8px max(5vw,16px) 40px;color:var(--mute);font-size:14px}
+.no3d .labels{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.more{display:none}}
 @media(max-width:600px){
-section{padding-top:80px}
-.hero{min-height:auto;align-content:start;gap:16px}
-.gap{display:block;height:40svh}
-.no3d .gap{display:none}
-.stop{min-height:auto;align-items:flex-end;padding-top:62svh;padding-bottom:4svh}
-.no3d .stop{padding-top:24px}
-.card{max-width:none}
-.grid,.contact{grid-template-columns:minmax(0,1fr)}
-header{padding-block:8px}
+header{padding-block:8px;justify-content:flex-end}
 header b{display:none}
-header{justify-content:flex-end}
 nav a{padding:10px 8px}
 nav a.opt{display:none}
 nav a.pill{padding:9px 14px;margin-left:4px}
+.stage{min-height:600px}
+.panel{top:70px;bottom:10px;left:10px;right:10px;width:auto;justify-content:space-between;gap:10px}
+.id{padding:0 6px 14px;margin:0 -10px;padding-inline:16px;background:linear-gradient(var(--bg) 75%,transparent)}
+.id h1{font-size:28px;margin-bottom:4px}
+.lead{font-size:15px}
+.sheet{max-height:56%}
+.card{padding:16px 16px 10px}
+.short{font-size:16px}
+.figs{gap:10px 14px;margin:10px 0}
+.figs b{font-size:24px}
+.ctrl{padding:8px 10px 10px}
+.steps button{font-size:12px}
+.btns{flex-wrap:nowrap;gap:6px}
+.btn{padding:0 12px}
+.btn.main{flex:1 1 auto;min-width:0}
+.grid,.contact{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ch{animation:none}.labels button{transition:none}}
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
 <header>
   <b>Pradeep Balasubramani</b>
-  <nav aria-label="Sections"><a href="#story">Story</a><a href="#glance" class="opt">At a glance</a><a href="#contact">Contact</a><a class="pill" href="https://plrjbp.github.io/ai-power-user-challenge/">7 Day AI Challenge</a></nav>
+  <nav aria-label="Sections"><a href="#journey">Journey</a><a href="#glance" class="opt">At a glance</a><a href="#contact" class="opt">Contact</a><a href="https://www.linkedin.com/in/jbpradeep" target="_blank" rel="noopener">LinkedIn</a><a class="pill" href="https://plrjbp.github.io/ai-power-user-challenge/">7 Day AI Challenge</a></nav>
 </header>
 
 <main>
-  <section class="hero" data-q id="top">
-    <h1>Pradeep Balasubramani</h1>
-    <p class="lead">I lead delivery for data platforms where many teams, systems and countries have to move as one.</p>
-    <div class="gap"></div>
-    <div class="card">
-      <p>Nineteen years, five chapters, one line. Scroll to ride it. Each stop is a moment that shaped how I work, and the lesson I carried on to the next one.</p>
-      <div class="figs">
-        <div><b>19+</b><span>years in delivery and data systems</span></div>
-        <div><b>600M+</b><span>entities on the Orbis platform</span></div>
-        <div><b>20+</b><span>squads brought onto one Release Train</span></div>
-        <div><b>14</b><span>direct reports across Belgium and India</span></div>
-      </div>
-      <div class="btns">
-        <a class="btn main" href="https://www.linkedin.com/in/jbpradeep">Connect on LinkedIn</a>
-        <a class="btn" href="#story">Start the story</a>
-      </div>
-    </div>
-    <p class="hint">Based in Chennai and available immediately.</p>
-  </section>
-
-  <div id="story">
-  <section class="stop" data-q>
-    <article class="card" style="--c:var(--red)">
-      <div class="tag"><span class="ring"></span>2007 to 2010, Mphasis, Pune and Chennai</div>
-      <h2>The day production data was deleted</h2>
-      <p class="role">Junior developer, then production support engineer</p>
-      <p>I started out supporting State Farm's enterprise systems: production support and batch processing. One day, production data was deleted by mistake.</p>
-      <p>Recovering the system was a team effort, and I was one of the most junior people in the room. I have never forgotten that day, or how a calm, methodical team brought everything back.</p>
-      <div class="carry"><b>Carried forward</b>Production is the business. Respect every change to it, and know the way back before you need it.</div>
-      <div class="legend"><i></i>In the scene: the station's data blocks disappear, then return one by one.</div>
-    </article>
-  </section>
-
-  <section class="stop" data-q>
-    <article class="card" style="--c:var(--amber)">
-      <div class="tag"><span class="ring"></span>2010 to 2017, Infosys for Ricoh, Chennai</div>
-      <h2>One system, three starting points</h2>
-      <p class="role">Data migration consultant, then team lead</p>
-      <p>Ricoh was moving its regional operations in the Netherlands, Spain and the UK onto one Oracle EBS solution, and each region started from a different place. Some ran their offices with far less sophistication than our solution, so they had to scale up to adopt it. Others were well ahead of it, so we had to raise the migrated system to meet them.</p>
-      <p>I led data migration and ETL in Oracle PL/SQL, built automated reconciliation and APEX reporting to prove the data was right, and later led a team of four to five, including support for Ricoh's US webstore.</p>
-      <div class="carry"><b>Carried forward</b>A migration is more than moving data. It means bringing every user to the same place, wherever they start from.</div>
-      <div class="legend"><i></i>In the scene: three regional lines start at different heights and level out as they join.</div>
-    </article>
-  </section>
-
-  <section class="stop" data-q>
-    <article class="card" style="--c:var(--blue)">
-      <div class="tag"><span class="ring"></span>2017 to 2022, Infosys for BPOST, Brussels</div>
-      <h2>The best chapter so far</h2>
-      <p class="role">Scrum Master, senior DB engineer and cloud migration lead</p>
-      <p>I moved to Belgium to work on ROMA, the data and logistics platform behind BPOST's nationwide mail and parcel operations: address master data, geolocation and route optimisation across more than 12 connected systems.</p>
-      <p>Over five years I came to own several of its data platforms, led a large-scale migration to AWS, and managed 14 direct reports and more indirectly, onsite in Brussels and offshore in India. It was the strongest client relationship of my career. Some of the people I worked with are still close friends, five years on, and I learned a few life lessons the hard way.</p>
-      <div class="carry"><b>Carried forward</b>Delivery runs on trust. When the client and the team are on the same side, even a large migration becomes manageable.</div>
-      <div class="legend"><i></i>In the scene: the line rises onto a viaduct for the move to the cloud. The 14 blocks are my direct reports.</div>
-    </article>
-  </section>
-
-  <section class="stop" data-q>
-    <article class="card small" style="--c:var(--line)">
-      <div class="tag"><span class="ring"></span>2022 to 2023, ARHS Digital for Proximus, Brussels</div>
-      <h2>Interchange</h2>
-      <p>A short engagement as team lead and delivery consultant for established enterprise teams at Proximus: facilitating Agile delivery and improving visibility across teams, before the move to Moody's.</p>
-    </article>
-  </section>
-
-  <section class="stop" data-q>
-    <article class="card" style="--c:var(--green)">
-      <div class="tag"><span class="ring"></span>2023 to 2026, Moody's Analytics, Brussels</div>
-      <h2>From silos to a Release Train</h2>
-      <p class="role">Associate Director, Delivery Management, Orbis</p>
-      <p>Orbis is one of the world's largest private company data platforms, with more than 600 million entities, built by up to 20+ squads and about 100 engineers, QA and product people. When I took on its delivery, the teams worked in silos, and much of the coordination ran through internal emails and Slack threads.</p>
-      <p>Over three years we made the work visible in Jira, turned planning and execution into one coordinated activity, and brought the product team into the engineers' day-to-day work. We launched a Release Train, and releases came more often and matched what the business and product teams were asking for.</p>
-      <p>By the time I left, the change was showing results, even through a complete reorganisation in which many people were let go.</p>
-      <div class="carry"><b>Carried forward</b>Make the work visible first. Once everyone sees the same plan, coordination stops being a meeting and becomes a habit.</div>
-      <div class="legend"><i></i>In the scene: 20 squads leave their separate silos and couple into one train.</div>
-    </article>
-  </section>
-
-  <section class="stop" data-q id="home">
-    <article class="card" style="--c:var(--mute)">
-      <div class="tag"><span class="ring"></span>2026, Chennai</div>
-      <h2>Coming home</h2>
-      <p>In 2026 I moved back to Chennai to be with my wider family: my son, and my parents, who are getting older. It was the right decision, and it sets the direction for what comes next.</p>
-      <p>I'm now looking for my next delivery or program leadership role in Chennai, and I'm available immediately. I use AI tools in my own delivery work, and in 2026 I completed IITM Pravartak's Professional Certificate in Agentic AI and Applications.</p>
-      <div class="btns">
-        <a class="btn main" href="#contact">Get in touch</a>
-      </div>
-      <div class="legend"><i></i>In the scene: the track ahead is still being laid.</div>
-    </article>
-  </section>
+<section class="stage" id="journey" aria-label="Career journey">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="labels">
+    <button type="button" data-i="1"><b>2007</b>Mphasis</button>
+    <button type="button" data-i="2"><b>2010</b>Ricoh</button>
+    <button type="button" data-i="3"><b>2017</b>BPOST</button>
+    <button type="button" data-i="4"><b>2022</b>Proximus</button>
+    <button type="button" data-i="5"><b>2023</b>Moody's</button>
+    <button type="button" data-i="6"><b>2026</b>Chennai</button>
   </div>
 
-  <section class="end" id="glance">
-    <div class="card">
-      <h2>At a glance</h2>
-      <div class="grid">
-        <div>
-          <h3>Skills</h3>
-          <ul>
-            <li>Delivery and program management</li>
-            <li>Agile and Scrum at scale, PI planning, Release Trains</li>
-            <li>Data systems: ETL, Oracle, PostgreSQL</li>
-            <li>AWS: DMS, Lambda, S3, CloudWatch</li>
-            <li>Stakeholder and cross-team coordination</li>
-            <li>Incident and release management</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Certifications</h3>
-          <ul>
-            <li>Professional Scrum Master I and II, Scrum.org</li>
-            <li>Professional Certificate in Agentic AI and Applications, IITM Pravartak (IIT Madras), 2026</li>
-            <li>AI-Driven Project Management, LinkedIn Learning, 2025</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Education and talks</h3>
-          <ul>
-            <li>B.Tech, Information Technology, Anna University, 2002 to 2006</li>
-            <li>Expert lecture on Agile delivery and AI-augmented program management, faculty development program, VIT Vellore, May 2024</li>
-            <li>Guest lecture on Agile fundamentals, Murugappa Polytechnic College</li>
-          </ul>
-        </div>
+  <div class="panel">
+    <div class="id">
+      <h1>Pradeep Balasubramani</h1>
+      <p class="lead">I lead delivery for data platforms where many teams, systems and countries have to move as one.</p>
+    </div>
+    <div class="sheet">
+      <div class="card" id="card" aria-live="polite">
+        <article class="ch" style="--c:var(--mute)">
+          <div class="figs" style="margin-top:2px">
+            <div><b>19+</b><span>years in delivery and data systems</span></div>
+            <div><b>600M+</b><span>entities on the Orbis platform</span></div>
+            <div><b>20+</b><span>squads brought onto one Release Train</span></div>
+            <div><b>14</b><span>direct reports across Belgium and India</span></div>
+          </div>
+        </article>
+
+        <article class="ch" style="--c:var(--red)" hidden>
+          <div class="tag"><span class="ring"></span>2007 to 2010, Mphasis, Pune and Chennai</div>
+          <h2>The day production data was deleted</h2>
+          <p class="short">Early in my career, production data was deleted by mistake. I was one of the most junior people on the team that recovered it.</p>
+          <div class="carry"><b>Carried forward</b>Production is the business. Respect every change to it, and know the way back before you need it.</div>
+          <details><summary>Read the full story</summary>
+            <p class="role">Junior developer, then production support engineer</p>
+            <p>I started out supporting State Farm's enterprise systems: production support and batch processing. One day, production data was deleted by mistake.</p>
+            <p>Recovering the system was a team effort, and I was one of the most junior people in the room. I have never forgotten that day, or how a calm, methodical team brought everything back.</p>
+          </details>
+        </article>
+
+        <article class="ch" style="--c:var(--amber)" hidden>
+          <div class="tag"><span class="ring"></span>2010 to 2017, Infosys for Ricoh, Chennai</div>
+          <h2>One system, three starting points</h2>
+          <p class="short">Three regions moving onto one Oracle EBS system, each starting from a very different place.</p>
+          <div class="carry"><b>Carried forward</b>A migration is more than moving data. It means bringing every user to the same place, wherever they start from.</div>
+          <details><summary>Read the full story</summary>
+            <p class="role">Data migration consultant, then team lead</p>
+            <p>Ricoh was moving its regional operations in the Netherlands, Spain and the UK onto one Oracle EBS solution. Some regions ran their offices with far less sophistication than our solution, so they had to scale up to adopt it. Others were well ahead of it, so we had to raise the migrated system to meet them.</p>
+            <p>I led data migration and ETL in Oracle PL/SQL, built automated reconciliation and APEX reporting to prove the data was right, and later led a team of four to five, including support for Ricoh's US webstore.</p>
+          </details>
+        </article>
+
+        <article class="ch" style="--c:var(--blue)" hidden>
+          <div class="tag"><span class="ring"></span>2017 to 2022, Infosys for BPOST, Brussels</div>
+          <h2>The best chapter so far</h2>
+          <p class="short">Several data platforms, a large AWS migration and a team of 14 across Brussels and India. The strongest client relationship of my career.</p>
+          <div class="carry"><b>Carried forward</b>Delivery runs on trust. When the client and the team are on the same side, even a large migration becomes manageable.</div>
+          <details><summary>Read the full story</summary>
+            <p class="role">Scrum Master, senior DB engineer and cloud migration lead</p>
+            <p>I moved to Belgium to work on ROMA, the data and logistics platform behind BPOST's nationwide mail and parcel operations: address master data, geolocation and route optimisation across more than 12 connected systems.</p>
+            <p>Over five years I came to own several of its data platforms, led a large-scale migration to AWS, and managed 14 direct reports and more indirectly, onsite in Brussels and offshore in India. Some of the people I worked with are still close friends, five years on, and I learned a few life lessons the hard way.</p>
+          </details>
+        </article>
+
+        <article class="ch" style="--c:var(--line)" hidden>
+          <div class="tag"><span class="ring"></span>2022 to 2023, ARHS Digital for Proximus, Brussels</div>
+          <h2>Interchange</h2>
+          <p class="short">A short engagement as team lead and delivery consultant for established enterprise teams at Proximus: facilitating Agile delivery and improving visibility across teams, before the move to Moody's.</p>
+        </article>
+
+        <article class="ch" style="--c:var(--green)" hidden>
+          <div class="tag"><span class="ring"></span>2023 to 2026, Moody's Analytics, Brussels</div>
+          <h2>From silos to a Release Train</h2>
+          <p class="short">Up to 20+ squads working in silos, coordinated over email and Slack. Three years later: one plan in Jira, product and engineering working together every day, and a Release Train that shipped what the business asked for.</p>
+          <div class="carry"><b>Carried forward</b>Make the work visible first. Once everyone sees the same plan, coordination stops being a meeting and becomes a habit.</div>
+          <details><summary>Read the full story</summary>
+            <p class="role">Associate Director, Delivery Management, Orbis</p>
+            <p>Orbis is one of the world's largest private company data platforms, with more than 600 million entities, built by up to 20+ squads and about 100 engineers, QA and product people. When I took on its delivery, the teams worked in silos, and much of the coordination ran through internal emails and Slack threads.</p>
+            <p>Over three years we made the work visible in Jira, turned planning and execution into one coordinated activity, and brought the product team into the engineers' day-to-day work. We launched a Release Train, and releases came more often and matched what the business and product teams were asking for.</p>
+            <p>By the time I left, the change was showing results, even through a complete reorganisation in which many people were let go.</p>
+          </details>
+        </article>
+
+        <article class="ch" style="--c:var(--mute)" hidden>
+          <div class="tag"><span class="ring"></span>2026, Chennai</div>
+          <h2>Coming home</h2>
+          <p class="short">Back in Chennai to be with my family, and looking for my next delivery or program leadership role here. Available immediately.</p>
+          <details><summary>Read the full story</summary>
+            <p>In 2026 I moved back to Chennai to be with my wider family: my son, and my parents, who are getting older. It was the right decision, and it sets the direction for what comes next.</p>
+            <p>I use AI tools in my own delivery work, and in 2026 I completed IITM Pravartak's Professional Certificate in Agentic AI and Applications.</p>
+          </details>
+        </article>
       </div>
-      <div class="contact" id="contact">
-        <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/jbpradeep">linkedin.com/in/jbpradeep</a></div>
-        <div><span>Email</span><a href="mailto:jbpradeep@gmail.com">jbpradeep@gmail.com</a></div>
+      <div class="ctrl">
+        <ol class="steps" aria-label="Stops">
+          <li><button type="button" style="--c:var(--mute)"><i></i>Start</button></li>
+          <li><button type="button" style="--c:var(--red)"><i></i>2007</button></li>
+          <li><button type="button" style="--c:var(--amber)"><i></i>2010</button></li>
+          <li><button type="button" style="--c:var(--blue)"><i></i>2017</button></li>
+          <li><button type="button" style="--c:var(--line)"><i></i>2022</button></li>
+          <li><button type="button" style="--c:var(--green)"><i></i>2023</button></li>
+          <li><button type="button" style="--c:var(--mute)"><i></i>2026</button></li>
+        </ol>
+        <div class="btns">
+          <button type="button" class="btn" id="prev">Back</button>
+          <button type="button" class="btn main" id="next">Start the journey</button>
+          <button type="button" class="btn" id="ride" aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><span>Ride</span></button>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+  <a class="more" href="#glance">Skills, certifications and contact</a>
+</section>
+
+<section class="end" id="glance">
+  <div class="box">
+    <h2>At a glance</h2>
+    <div class="grid">
+      <div>
+        <h3>Skills</h3>
+        <ul>
+          <li>Delivery and program management</li>
+          <li>Agile and Scrum at scale, PI planning, Release Trains</li>
+          <li>Data systems: ETL, Oracle, PostgreSQL</li>
+          <li>AWS: DMS, Lambda, S3, CloudWatch</li>
+          <li>Stakeholder and cross-team coordination</li>
+          <li>Incident and release management</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul>
+          <li>Professional Scrum Master I and II, Scrum.org</li>
+          <li>Professional Certificate in Agentic AI and Applications, IITM Pravartak (IIT Madras), 2026</li>
+          <li>AI-Driven Project Management, LinkedIn Learning, 2025</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Education and talks</h3>
+        <ul>
+          <li>B.Tech, Information Technology, Anna University, 2002 to 2006</li>
+          <li>Expert lecture on Agile delivery and AI-augmented program management, faculty development program, VIT Vellore, May 2024</li>
+          <li>Guest lecture on Agile fundamentals, Murugappa Polytechnic College</li>
+        </ul>
+      </div>
+    </div>
+    <div class="contact" id="contact">
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/jbpradeep">linkedin.com/in/jbpradeep</a></div>
+      <div><span>Email</span><a href="mailto:jbpradeep@gmail.com">jbpradeep@gmail.com</a></div>
+    </div>
+  </div>
+  <a class="btn totop" href="#top"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Top</a>
+</section>
 </main>
 
 <footer>© 2026 Pradeep Balasubramani. Built with three.js.</footer>
 
-<nav class="rail" aria-label="Chapters">
-  <button type="button" style="--c:var(--mute)"><i></i>Start</button>
-  <button type="button" style="--c:var(--red)"><i></i>2007 Mphasis</button>
-  <button type="button" style="--c:var(--amber)"><i></i>2010 Ricoh</button>
-  <button type="button" style="--c:var(--blue)"><i></i>2017 BPOST</button>
-  <button type="button" style="--c:var(--line)"><i></i>2022 Proximus</button>
-  <button type="button" style="--c:var(--green)"><i></i>2023 Moody's</button>
-  <button type="button" style="--c:var(--mute)"><i></i>2026 Home</button>
-</nav>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const secs=[...document.querySelectorAll('[data-q]')];
-const railBtns=[...document.querySelectorAll('.rail button')];
+// ---------- Story navigation (works with or without 3D) ----------
+const ids=['start','mphasis','ricoh','bpost','proximus','moodys','home'];
+const N=ids.length-1;
+const arts=[...document.querySelectorAll('.ch')];
+const steps=[...document.querySelectorAll('.steps button')];
+const labelEls=[...document.querySelectorAll('.labels button')];
+const card=document.getElementById('card');
+const prevB=document.getElementById('prev'),nextB=document.getElementById('next'),rideB=document.getElementById('ride');
+const stage=document.getElementById('journey');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-railBtns.forEach((b,i)=>b.addEventListener('click',()=>secs[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:i?'center':'start'})));
+const cl=t=>Math.max(0,Math.min(1,t));
+const sm=t=>{t=cl(t);return t*t*(3-2*t)};
+const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+const now=()=>performance.now();
 
-// Scroll position as a continuous index: 0 = overview, k = section k centred.
-function readQ(){
-  if(innerWidth<=600){
-    // Phone: reach station k when its card's top is near the bottom of the screen, so the scene plays above it.
-    const y=scrollY,keys=secs.map((el,i)=>i?(el.querySelector('.card').getBoundingClientRect().top+y-0.8*innerHeight):0);
-    if(innerHeight+y>=document.documentElement.scrollHeight-4)return secs.length-1;
-    for(let i=0;i<keys.length-1;i++)if(y<keys[i+1])return Math.max(0,i+(y-keys[i])/((keys[i+1]-keys[i])||1));
-    return secs.length-1;
-  }
-  const a=innerHeight*0.5;let v=0;
-  secs.forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<=a)v=i+Math.min(1,(a-r.top)/r.height)});
-  v-=0.5;
-  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)v=secs.length-1;
-  return Math.max(0,Math.min(secs.length-1,v));
+const st={cur:0,qs:0,anim:null,arrivedAt:now(),riding:false,introOn:false,introT0:0,introS:0,revealAll:reduce};
+
+function show(i){
+  arts.forEach((a,j)=>{a.hidden=j!==i});
+  arts[i].querySelectorAll('details').forEach(d=>{d.open=false});
+  card.scrollTop=0;
+  steps.forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  prevB.disabled=i===0;
+  nextB.textContent=i===0?'Start the journey':i===N?'Skills and contact':'Next stop';
 }
-let lastOn=-1;
-function markRail(q){const on=Math.round(q);if(on!==lastOn){lastOn=on;railBtns.forEach((b,i)=>b.classList.toggle('on',i===on))}}
-markRail(readQ());
-addEventListener('scroll',()=>markRail(readQ()),{passive:true});
+function setRide(on){st.riding=on;rideB.setAttribute('aria-pressed',on);rideB.querySelector('span').textContent=on?'Pause':(st.cur===N?'Ride again':'Ride')}
+function go(i,fromRide){
+  i=Math.max(0,Math.min(N,i));
+  if(!fromRide)setRide(false);
+  st.introOn=false;st.revealAll=true;
+  if(i===st.cur&&!st.anim)return;
+  const d=Math.abs(i-st.qs);
+  st.anim={from:st.qs,to:i,t0:now(),dur:reduce?0:650+420*Math.min(d,4)};
+  st.cur=i;show(i);
+  try{history.replaceState(null,'','#'+ids[i])}catch(e){}
+}
+prevB.addEventListener('click',()=>go(st.cur-1));
+nextB.addEventListener('click',()=>{if(st.cur===N)document.getElementById('glance').scrollIntoView({behavior:reduce?'auto':'smooth'});else go(st.cur+1)});
+rideB.addEventListener('click',()=>{
+  if(st.riding){setRide(false);return}
+  setRide(true);
+  if(st.cur===0||st.cur===N)go(1,true);else st.arrivedAt=now()-4500;
+});
+steps.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+labelEls.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea,select'))return;
+  const r=stage.getBoundingClientRect();if(r.bottom<innerHeight*0.4||r.top>innerHeight*0.4)return;
+  if(e.key==='ArrowRight'){go(st.cur+1);e.preventDefault()}
+  if(e.key==='ArrowLeft'){go(st.cur-1);e.preventDefault()}
+});
+const sheet=document.querySelector('.sheet');let tx=0,ty=0;
+sheet.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+sheet.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy))go(st.cur+(dx<0?1:-1))},{passive:true});
 
+const start=ids.indexOf(location.hash.slice(1));
+if(start>0){st.cur=start;st.qs=start;st.revealAll=true}else{st.introOn=!reduce;st.introT0=now()+700}
+show(st.cur);setRide(false);
+
+function tick(){
+  const t=now();
+  if(st.anim){const a=st.anim,p=a.dur?cl((t-a.t0)/a.dur):1;st.qs=a.from+(a.to-a.from)*ease(p);if(p>=1){st.qs=a.to;st.anim=null;st.arrivedAt=t}}
+  if(st.riding&&!st.anim&&t-st.arrivedAt>7000){if(st.cur<N)go(st.cur+1,true);else setRide(false)}
+}
+
+// ---------- 3D map ----------
 const T=window.THREE;
 const canvas=document.getElementById('scene');
 let renderer=null;
 try{if(T)renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){renderer=null}
+let draw=null;
 if(!renderer){document.body.classList.add('no3d');canvas.remove()}
 else{
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -307,8 +380,6 @@ renderer.outputEncoding=T.sRGBEncoding;
 const scene=new T.Scene();
 const cam=new T.PerspectiveCamera(38,1,0.5,500);
 const V=(x,z)=>new T.Vector3(x,0,z);
-const cl=t=>Math.max(0,Math.min(1,t));
-const sm=t=>{t=cl(t);return t*t*(3-2*t)};
 
 // Route: waypoints with 45-degree bends; stations flagged with 1.
 const way=[[-24,14],[-24,8,1],[-24,0],[-18,-6],[-10,-6,1],[-4,-6],[2,0],[2,6,1],[2,10],[6,14],[12,14,1],[18,14],[24,8],[24,0,1],[24,-6],[30,-12],[36,-12,1],[44,-12],[50,-18]];
@@ -334,7 +405,7 @@ for(let i=0;i<dense.length-1;i++){
 P.push(dense[dense.length-1].clone());S.push(S[S.length-1]+P[P.length-2].distanceTo(P[P.length-1]));
 const stIdx=stationIdx.map(w=>marks[w]);
 const stS=stIdx.map(i=>S[i]);
-// BPOST chapter: the line rises onto a viaduct (the move to the cloud).
+// BPOST: the line rises onto a viaduct (the move to the cloud).
 const s2=stS[2],s3=stS[3];
 for(let i=stIdx[2];i<=stIdx[3];i++)P[i].y=3*sm((S[i]-s2-1.5)/4)*sm((s3-1.5-S[i])/4);
 function at(s){s=Math.max(0,Math.min(S[S.length-1],s));let lo=0,hi=S.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(S[m]<=s)lo=m;else hi=m}const f=(s-S[lo])/((S[hi]-S[lo])||1);return P[lo].clone().lerp(P[hi],f)}
@@ -360,12 +431,11 @@ for(let k=0;k<5;k++)tube(P.slice(stIdx[k],stIdx[k+1]+1),lineMats[k]);
 const future=[];
 for(let i=stIdx[5]+2;i<P.length-5;i+=10)future.push(tube(P.slice(i,i+6),futureMat));
 
-// Viaduct pillars and clouds over the raised BPOST section.
 for(let i=stIdx[2];i<=stIdx[3];i+=9){const p=P[i];if(p.y<0.6)continue;
   const h=p.y+Y-R;const c=shadow(new T.Mesh(new T.CylinderGeometry(0.16,0.2,h,10),pillarMat));c.position.set(p.x,h/2,p.z);scene.add(c)}
-let top=stIdx[2];for(let i=stIdx[2];i<=stIdx[3];i++)if(P[i].y>P[top].y)top=i;
+let topI=stIdx[2];for(let i=stIdx[2];i<=stIdx[3];i++)if(P[i].y>P[topI].y)topI=i;
 [[-3,5.6,-2,1.6],[1.5,6.2,-3,2],[4,5.4,1,1.3],[-1,6.8,2.5,1.5],[3.5,7,-1,1.2]].forEach(([dx,y,dz,r])=>{
-  const c=new T.Mesh(new T.SphereGeometry(r,20,14),cloudMat);c.position.set(P[top].x+dx,y,P[top].z+dz);c.scale.y=.6;scene.add(c)});
+  const c=new T.Mesh(new T.SphereGeometry(r,20,14),cloudMat);c.position.set(P[topI].x+dx,y,P[topI].z+dz);c.scale.y=.6;scene.add(c)});
 
 function station(p,small){
   const r=small?0.75:1.15;
@@ -384,9 +454,9 @@ function grid(pi,n,cols,mat,dist){
     b.position.set(p.x+off.x,0,p.z+off.z);scene.add(b);out.push(b)}
   return out}
 
-// Chapter 1: data blocks that vanish and are restored.
+// Mphasis: data blocks that vanish and are restored.
 const dataBlocks=grid(stIdx[0],9,3,lineMats[0],2.4);
-// Chapter 2: three regional branches at different heights that level out.
+// Ricoh: three regional branches at different heights that level out.
 const ric=P[stIdx[1]];
 const regions=[[-19,-15,0.45],[-10,-17,2.6],[-1,-15,1.3]].map(([x,z,h])=>{
   const rp=new T.Vector3(x,0,z);
@@ -397,18 +467,18 @@ const regions=[[-19,-15,0.45],[-10,-17,2.6],[-1,-15,1.3]].map(([x,z,h])=>{
     const o=dir.clone().multiplyScalar(1.6+(j>>1)*0.75).add(side.clone().multiplyScalar(((j&1)-0.5)*0.75));
     b.position.set(x+o.x,0,z+o.z);scene.add(b);return b});
   return{h,bl,pts:arr}});
-// Chapter 3: the team of 14.
+// BPOST: the team of 14.
 const team=grid(stIdx[2],14,5,lineMats[2],2.4);
-// Chapter 4: 20 squads in five separate silos.
+// Moody's: 20 squads in five separate silos.
 const mo=P[stIdx[4]];
 const pads=[[6,4],[6,-4.5],[-6,3],[-6,-5],[6.5,11]];
 const squads=[];
-pads.forEach(([dx,dz],pi)=>{
+pads.forEach(([dx,dz])=>{
   const pad=shadow(new T.Mesh(new T.BoxGeometry(2.3,0.12,2.3),padMat));pad.position.set(mo.x+dx,0.06,mo.z+dz);scene.add(pad);
   for(let j=0;j<4;j++){const b=shadow(new T.Mesh(blockGeo,lineMats[4]));
     const home=new T.Vector3(mo.x+dx+((j&1)-0.5)*0.8,0.12,mo.z+dz+((j>>1)-0.5)*0.8);
     b.position.copy(home);b.scale.y=1.3;scene.add(b);squads.push({b,home})}});
-// Chapter 5: home.
+// Chennai: home.
 const hp=P[stIdx[5]];
 const house=new T.Group();
 const walls=shadow(new T.Mesh(new T.BoxGeometry(2.4,1.6,2),wallMat));walls.position.y=0.8;house.add(walls);
@@ -473,72 +543,86 @@ applyTheme();
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 
-let W=0,H=0;
-function resize(){
-  W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);cam.aspect=W/H;
-  if(W>=1100)cam.setViewOffset(W,H,-W*0.2,0,W,H);
-  else if(W>600)cam.setViewOffset(W,H,-W*0.24,0,W,H);
-  cam.updateProjectionMatrix()}
-const ro=new ResizeObserver(resize);ro.observe(document.body);resize();
+let W=1,H=1;
+function resize(){W=stage.clientWidth;H=stage.clientHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(resize);ro.observe(stage);resize();
 
 let mx=0,my=0;
 addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1},{passive:true});
 
-let qs=readQ();
-const camPos=new T.Vector3(),look=new T.Vector3(),tmpQ=new T.Quaternion(),upY=new T.Vector3(0,1,0),idQ=new T.Quaternion();
-const center=new T.Vector3(12,0,-1);
+const panelEl=document.querySelector('.panel'),idEl=document.querySelector('.id');
+const camPos=new T.Vector3(),look=new T.Vector3(),tmpQ=new T.Quaternion(),upY=new T.Vector3(0,1,0),idQ=new T.Quaternion(),pv=new T.Vector3();
 const bump=(u,k,w)=>cl(1-Math.abs(u-k)/w);
-function frame(){
-  const q=readQ();qs+=reduce?q-qs:(q-qs)*0.08;
-  markRail(qs);
-  const u=qs-1;
-  const st=Math.max(0,Math.min(5,u));const k=Math.min(4,Math.floor(st)),f=st-k;
-  const ff=sm((f-0.2)/0.6);
-  const s=stS[k]+(stS[k+1]-stS[k])*ff;
-  const era=Math.min(4,ff>0.5?k+1:k);
-  // Event progress for chapter c: plays while its card is centred.
-  const ev=c=>cl((u-(c-0.32))/0.47);
+const introDur=5200;
+draw=()=>{
+  const t=now(),qs=st.qs,u=qs-1,phone=W<=600;
+  if(st.introOn){const p=cl((t-st.introT0)/introDur);st.introS=stS[5]*ease(p);if(p>=1){st.introOn=false;st.revealAll=true}}
+  else if(st.revealAll&&!st.introS)st.introS=stS[5];
 
+  // Train position: rewinds from the overview position to the first station as the camera flies in.
+  let s,era;
+  if(qs<1){s=st.introS+(stS[0]-st.introS)*sm(qs);const k=stS.findIndex(v=>v>s+0.01);era=k<0?4:Math.max(0,Math.min(4,k-1))}
+  else{const sv=Math.min(5,u),k=Math.min(4,Math.floor(sv)),f=sv-k;s=stS[k]+(stS[k+1]-stS[k])*f;era=Math.min(4,Math.round(sv))}
   cars.forEach((c,i)=>{const cs=s-i*1.9;const p=at(cs);
     c.position.set(p.x,p.y+Y+0.05,p.z);c.rotation.y=ang(cs);c.userData.stripe.material=lineMats[era]});
 
+  // Chapter scenes: the stop you are at plays after arrival; stops behind you stay done.
+  const tc=st.cur-1,arr=st.anim?0:(reduce?1:cl((t-st.arrivedAt-150)/2600));
+  const ev=c=>c===tc?arr:sm((u-(c-0.4))/0.4);
   const e0=ev(0),lost=cl(e0/0.35),back=cl((e0-0.5)/0.45);
   dataBlocks.forEach((b,j)=>{const h=back>0?cl(back*9-j):1-sm(lost*1.6-j*0.07);b.scale.y=0.02+0.98*h});
-
   const e1=sm(ev(1));
   regions.forEach(r=>r.bl.forEach(b=>{b.scale.y=r.h+(1.4-r.h)*e1}));
-
   const e2=ev(2);
-  team.forEach((b,j)=>{const t=cl(e2*2-(j%5)*0.12);b.scale.y=0.6+0.9*sm(t)+((j*37)%5)*0.08*t});
-
+  team.forEach((b,j)=>{const g=cl(e2*2-(j%5)*0.12);b.scale.y=0.6+0.9*sm(g)+((j*37)%5)*0.08*g});
   const e4=ev(4);
   squads.forEach(({b,home},j)=>{
-    const t=sm((e4-j*0.025)/0.5);
+    const g=sm((e4-j*0.025)/0.5);
     const ws=s-3*1.9-0.3-j*1.45,wp=at(ws);
-    b.position.set(home.x+(wp.x-home.x)*t,home.y+(wp.y+Y+0.05-home.y)*t+Math.sin(Math.PI*t)*3,home.z+(wp.z-home.z)*t);
-    tmpQ.setFromAxisAngle(upY,ang(ws));b.quaternion.copy(idQ).slerp(tmpQ,t);
-    b.scale.set(1+0.6*t,1.3-0.45*t,1+1.25*t)});
-
+    b.position.set(home.x+(wp.x-home.x)*g,home.y+(wp.y+Y+0.05-home.y)*g+Math.sin(Math.PI*g)*3,home.z+(wp.z-home.z)*g);
+    tmpQ.setFromAxisAngle(upY,ang(ws));b.quaternion.copy(idQ).slerp(tmpQ,g);
+    b.scale.set(1+0.6*g,1.3-0.45*g,1+1.25*g)});
   const e5=ev(5);
   future.forEach((m,i)=>{m.visible=i<Math.ceil(e5*future.length)});
 
+  // Frame the free part of the stage: right of the panel on a laptop, between name and sheet on a phone.
+  const sr=stage.getBoundingClientRect();
+  if(phone){const top=idEl.getBoundingClientRect().bottom-sr.top,bot=sheet.getBoundingClientRect().top-sr.top;cam.setViewOffset(W,H,0,H/2-(top+bot)/2,W,H)}
+  else{const right=panelEl.getBoundingClientRect().right-sr.left;cam.setViewOffset(W,H,-right/2,0,W,H)}
+  cam.updateProjectionMatrix();
+
   const tp=at(s);
   const ovE=sm(1-qs);
-  const far=Math.max(1,0.75/cam.aspect),near=Math.max(1,0.9/cam.aspect);
-  if(W<=600){cam.setViewOffset(W,H,0,H*(0.2-0.32*ovE),W,H);cam.updateProjectionMatrix()}
+  const far=phone?Math.max(1,1.2/cam.aspect):1.4,near=Math.max(1,0.9/cam.aspect);
+  const center=phone?new T.Vector3(9,0,-1):new T.Vector3(12,0,-1);
   const zoom=1+0.55*bump(u,4,0.8)+0.3*bump(u,1,0.7)+0.2*bump(u,2,0.7);
   const oPos=center.clone().add(new T.Vector3(-4,76*far,68*far));
-  const swing=st*0.35;
+  const swing=Math.max(0,u)*0.35;
   const fPos=tp.clone().add(new T.Vector3((Math.sin(swing)*4-8)*near*zoom,(14*near-tp.y*0.3)*zoom,(Math.cos(swing)*4+13)*near*zoom));
   camPos.copy(fPos).lerp(oPos,ovE);
-  camPos.x+=mx*1.4;camPos.y-=my*0.8;
+  camPos.x+=mx*1.2;camPos.y-=my*0.6;
   const ahead=sm((u-4.5)/0.5);
   look.copy(tp).add(new T.Vector3(5*ahead,0,-2*ahead)).lerp(center,ovE);
   cam.position.copy(camPos);cam.lookAt(look);
+  cam.updateMatrixWorld();
   renderer.render(scene,cam);
-  requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+
+  // Station labels on the overview, revealed as the express ride passes each stop.
+  labelEls.forEach((el,i)=>{
+    const p=P[stIdx[i]];pv.set(p.x,p.y+1.2,p.z).project(cam);
+    const seen=st.revealAll||st.introS>=stS[i]-0.4;
+    const o=ovE*(seen?1:0);
+    el.style.opacity=o.toFixed(2);el.style.visibility=o<0.05?'hidden':'visible';
+    const x=(pv.x+1)/2*W,y=(1-pv.y)/2*H;
+    el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${i%2?'40%':'-130%'})`;
+  });
+};
 }
+
+let visible=true;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(stage);
+function loop(){tick();if(draw&&visible)draw();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
 }
 </script>
 </body>
